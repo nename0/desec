@@ -355,8 +355,8 @@ func libdnsTTL(rrs rrSet) time.Duration {
 // is shorter than 60 seconds, 60 seconds is returned.
 func rrSetTTL(rr libdns.RR) int {
 	ttl := int(rr.TTL / time.Second)
-	if ttl < 60 {
-		return 60
+	if ttl < 1 {
+		return 1
 	}
 	return ttl
 }
